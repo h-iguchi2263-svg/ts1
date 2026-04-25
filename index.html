@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>AR Spray Can - Control</title>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <style>
+      /* ボタンの見た目を整える設定 */
+      .ui-container {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000; /* 画面の一番手前に出す */
+      }
+      button {
+        padding: 15px 30px;
+        font-size: 18px;
+        background-color: #333;
+        color: white;
+        border: none;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body style="margin: 0; overflow: hidden;">
+    
+    <div class="ui-container">
+      <button onclick="toggleSpray()">スプレーを持つ / 隠す</button>
+    </div>
+
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+      <a-entity camera>
+        <a-cylinder 
+          id="spray-can"
+          position="0.1 -0.2 -0.5" 
+          rotation="10 0 0" 
+          radius="0.04" 
+          height="0.2" 
+          color="#FF4444"
+          visible="true">
+        </a-cylinder>
+      </a-entity>
+    </a-scene>
+
+    <script>
+      // 表示・非表示を切り替えるプログラム（JavaScript）
+      function toggleSpray() {
+        var can = document.querySelector('#spray-can');
+        // 今見えていれば隠す、隠れていれば見せる
+        var isVisible = can.getAttribute('visible');
+        can.setAttribute('visible', !isVisible);
+      }
+    </script>
+  </body>
+</html>
